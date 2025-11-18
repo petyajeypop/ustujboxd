@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-5">FAVORITE MOVIES</h1>
+    </div>
+</div>
+
+{% if movies %}
+<div class="row">
+    {% for movie in movies %}
+    <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="position-relative">
+                {% if movie.poster %}
+                <img src="{{ url_for('static', filename=movie.poster) }}" 
+                     class="card-img-top" alt="{{ movie.title }}" 
+                     style="height: 250px; object-fit: cover;">
+                {% else %}
+                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" 
+                     style="height: 250px;">
+                    <i class="fas fa-film fa-3x text-muted"></i>
+                </div>
+                {% endif %}
+                
+                <div class="position-absolute top-0 end-0 m-2">
+                    <span class="badge bg-warning text-dark">
+                        <i class="fas fa-star"></i> {{ "%.1f"|format(movie.average_rating) }}
+                    </span>
+                </div>
+            </div>
+            
+            <div class="card-body">
+                <h6 class="card-title">{{ movie.title }}</h6>
+                <p class="card-text small text-muted">
+                    {{ movie.year }} • {{ movie.genre }}<br>
+                    <strong>Directed by:</strong> {{ movie.director }}
+                </p>
+                
+                <div class="d-flex justify-content-between align-items-center">
+                        <form method="post" action="{{ url_for('main.toggle_favorite', movie_id=movie.id) }}" 
+                            class="d-inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                <i class="fas fa-heart-broken"></i> Delete
+                            </button>
+                        </form>
+                    <a href="{{ url_for('main.movie_detail', movie_id=movie.id) }}" 
+                       class="btn btn-sm btn-outline-primary">About</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5">
+    <i class="fas fa-heart fa-5x text-muted mb-4"></i>
+    <h3>Nothing here</h3>
+    <a href="{{ url_for('main.index') }}" class="btn btn-primary">Search movies</a>
+</div>
+{% endif %}
+{% endblock %}

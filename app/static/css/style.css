@@ -1,0 +1,190 @@
+:root {
+    --bg-primary: #1a202c;
+    --bg-secondary: #2d3748;
+    --bg-card: #2d3748;
+    --text-primary: #e2e8f0;
+    --text-secondary: #a0aec0;
+    --accent-gold: #ecc94b;
+    --accent-red: #fc8181;
+    --border-color: #4a5568;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.brand-logo {
+    font-size: 2rem;
+    background: linear-gradient(45deg, #ffd700, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.movie-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0);
+    border-radius: 0 !important;
+    overflow: hidden;
+    transition: border 0.2s ease;
+}
+
+.movie-card:hover {
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.movie-poster {
+    height: 320px;
+    object-fit: cover;
+    border-radius: 0 !important;
+    transition: none;
+    transform: none;
+}
+
+.movie-poster-placeholder {
+    height: 320px;
+    background: linear-gradient(135deg, #2a3038 0%, #373e48 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0 !important;
+}
+
+.movie-overlay,
+.overlay-content {
+    border-radius: 0 !important;
+    transition: none;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+.rating-badge,
+.genre-badge {
+    border-radius: 0 !important;
+}
+
+.stat-card,
+.glass-card,
+.card {
+    border-radius: 0 !important;
+}
+
+.btn,
+.btn-primary-gradient,
+.btn-danger-gradient {
+    border-radius: 0 !important;
+    transition: none;
+}
+
+.form-control,
+.form-select {
+    border-radius: 0 !important;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--accent-gold);
+    box-shadow: none;
+}
+
+.pagination-btn {
+    border-radius: 0 !important;
+    background: rgba(45, 55, 72, 0.8);
+    border: 1px solid #4a5568;
+    color: #e2e8f0;
+    margin: 0 2px;
+}
+
+.page-item.active .pagination-btn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border-color: #667eea;
+    color: white;
+}
+
+.alert {
+    border-radius: 0 !important;
+}
+
+.text-gold {
+    color: var(--accent-gold);
+}
+
+.text-silver {
+    color: var(--text-secondary);
+}
+
+.container-fluid,
+.row,
+.col-xl-4,
+.col-lg-6,
+.empty-state {
+    border-radius: 0 !important;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 0 !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-gold);
+}
+
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.5rem;
+    }
+    
+    .movie-card {
+        margin-bottom: 1.5rem;
+    }
+    
+    .btn-lg {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .line-clamp-2,
+    .line-clamp-3 {
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+}
+
+.movie-poster-placeholder {
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #FFD700; 
+    border: 2px solid #000;
+    border-radius: 0;
+    flex-direction: column;
+}
+
+.placeholder-content i {
+    margin-bottom: 10px;
+}
+
+.placeholder-content span {
+    text-align: center;
+}
+
