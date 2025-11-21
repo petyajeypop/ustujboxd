@@ -3,62 +3,104 @@
 {% block content %}
 <div class="row mb-4">
     <div class="col-12">
-        <h1 class="display-5">FAVORITE MOVIES</h1>
+        <h1 class="display-5 text-light fw-bold">FAVORITE MOVIES</h1>
     </div>
 </div>
 
 {% if movies %}
-<div class="row">
+<div class="row g-4">
+
     {% for movie in movies %}
-    <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
-        <div class="card h-100 shadow-sm">
-            <div class="position-relative">
+    <div class="col-xl-3 col-lg-4 col-md-6">
+        <div class="card movie-card h-100 border-0 rounded-0">
+
+            <div class="position-relative overflow-hidden rounded-0" style="height: 400px;">
+
                 {% if movie.poster %}
-                <img src="{{ url_for('static', filename=movie.poster) }}" 
-                     class="card-img-top" alt="{{ movie.title }}" 
-                     style="height: 250px; object-fit: cover;">
-                {% else %}
-                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" 
-                     style="height: 250px;">
-                    <i class="fas fa-film fa-3x text-muted"></i>
-                </div>
+                <img src="{{ movie.poster }}"
+                     class="card-img-top movie-poster h-100 w-100"
+                     alt="{{ movie.title }}"
+                     style="object-fit: contain; background-color: #1a1f27;"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
                 {% endif %}
-                
+
+                <div class="card-img-top movie-poster-placeholder h-100 w-100 {% if movie.poster %}d-none{% else %}d-flex{% endif %}"
+                     style="background-color: #1a1f27;">
+                    <div class="placeholder-content text-center m-auto">
+                        <i class="fas fa-film fa-3x text-silver mb-2"></i>
+                        <span class="text-silver small fw-bold">{{ movie.title }}</span>
+                    </div>
+                </div>
+
+                <div class="movie-overlay"></div>
+
                 <div class="position-absolute top-0 end-0 m-2">
-                    <span class="badge bg-warning text-dark">
-                        <i class="fas fa-star"></i> {{ "%.1f"|format(movie.average_rating) }}
+                    <span class="badge rating-badge shadow rounded-0"
+                          style="border: 2px solid #2a3038; background-color: #2a3038; color: #ffc107;">
+                        <i class="fas fa-star me-1"></i>{{ "%.1f"|format(movie.average_rating) }}
+                    </span>
+                </div>
+
+                <div class="position-absolute top-0 start-0 m-2">
+                    <span class="badge bg-danger shadow rounded-0">
+                        <i class="fas fa-heart"></i>
                     </span>
                 </div>
             </div>
-            
-            <div class="card-body">
-                <h6 class="card-title">{{ movie.title }}</h6>
-                <p class="card-text small text-muted">
-                    {{ movie.year }} • {{ movie.genre }}<br>
-                    <strong>Directed by:</strong> {{ movie.director }}
-                </p>
-                
-                <div class="d-flex justify-content-between align-items-center">
-                        <form method="post" action="{{ url_for('main.toggle_favorite', movie_id=movie.id) }}" 
-                            class="d-inline">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-                            <button type="submit" class="btn btn-sm btn-danger">
-                                <i class="fas fa-heart-broken"></i> Delete
-                            </button>
-                        </form>
-                    <a href="{{ url_for('main.movie_detail', movie_id=movie.id) }}" 
-                       class="btn btn-sm btn-outline-primary">About</a>
+
+            <div class="card-body d-flex flex-column p-3 rounded-0">
+
+                <h6 class="card-title fw-bold text-light mb-2 line-clamp-2" title="{{ movie.title }}">
+                    {{ movie.title }}
+                </h6>
+
+                <div class="movie-meta mb-2">
+                    <span class="badge bg-dark text-silver me-1 border border-secondary rounded-0">
+                        <i class="fas fa-calendar me-1"></i>{{ movie.year }}
+                    </span>
+                    <span class="badge genre-badge rounded-0">{{ movie.genre }}</span>
                 </div>
+
+                <small class="text-silver mb-2">
+                    <strong class="text-light">Director:</strong> {{ movie.director }}
+                </small>
+
+                <p class="card-text flex-grow-1 text-silver line-clamp-2 small">
+                    {{ movie.description_short|default('No description', true) }}
+                </p>
+
+                <div class="mt-auto pt-2 border-top border-secondary d-flex justify-content-between align-items-center">
+
+                    <form method="post"
+                          action="{{ url_for('main.toggle_favorite', movie_id=movie.id) }}"
+                          class="d-inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <button type="submit" class="btn btn-sm btn-danger rounded-0">
+                            <i class="fas fa-heart-broken"></i> Delete
+                        </button>
+                    </form>
+
+                    <a href="{{ url_for('main.movie_detail', movie_id=movie.id) }}"
+                       class="btn btn-sm btn-outline-primary rounded-0">
+                        About
+                    </a>
+                </div>
+
             </div>
+
         </div>
     </div>
     {% endfor %}
+
 </div>
+
 {% else %}
+
 <div class="text-center py-5">
     <i class="fas fa-heart fa-5x text-muted mb-4"></i>
-    <h3>Nothing here</h3>
+    <h3 class="text-light">Nothing here</h3>
     <a href="{{ url_for('main.index') }}" class="btn btn-primary">Search movies</a>
 </div>
+
 {% endif %}
 {% endblock %}

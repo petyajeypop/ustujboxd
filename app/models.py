@@ -22,12 +22,14 @@ class User(UserMixin, db.Model):
 class Movie(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(200), nullable=False)
-    description = db.Column(db.Text)
+    description_full = db.Column(db.Text)
+    description_short = db.Column(db.String(500))
     genre = db.Column(db.String(100))
     poster = db.Column(db.String(300))
     year = db.Column(db.Integer)
     director = db.Column(db.String(100))
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    actors = db.Column(db.String(500))
     
     favorites = db.relationship('Favorite', backref='movie', lazy='dynamic', cascade='all, delete-orphan')
     ratings = db.relationship('Rating', backref='movie', lazy='dynamic', cascade='all, delete-orphan')

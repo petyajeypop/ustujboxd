@@ -67,11 +67,19 @@
                 <h4 class="mb-0">Description</h4>
             </div>
             <div class="card-body">
-                <p class="card-text fs-5">{{ movie.description }}</p>
+                <p class="card-text fs-5">{{ movie.description_full  }}</p>
             </div>
         </div> 
     </div>
 
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header">
+            <h4 class="mb-0">Main Cast</h4>
+        </div>
+        <div class="card-body">
+            <p class="card-text">{{ movie.actors }}</p>
+        </div>
+    </div>
 
         <div class="row">
             <div class="col-md-6">
